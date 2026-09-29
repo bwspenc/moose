@@ -35,7 +35,8 @@ ExponentialEnergyBasedSoftening::validParams()
 ExponentialEnergyBasedSoftening::ExponentialEnergyBasedSoftening(const InputParameters & parameters)
   : SmearedCrackSofteningBase(parameters),
     _residual_stress(getParam<Real>("residual_stress")),
-    _fracture_toughness(getParam<Real>("fracture_toughness"))
+    _fracture_toughness(getParam<Real>("fracture_toughness")),
+    _max_element_length_ratio(declareProperty<Real>("max_element_length_ratio"))
 {
 }
 
@@ -85,4 +86,8 @@ ExponentialEnergyBasedSoftening::computeCrackingRelease(Real & stress,
                                                 (crack_max_strain - crack_initiation_strain)));
   // Compute ratio of current stiffness to original stiffness
   stiffness_ratio = stress * crack_initiation_strain / (crack_max_strain * cracking_stress);
+
+  // Compute the ratio of the current element length to the maximum element length to capture
+  // softening with the prescribed fracture energy. Not used in calculations, but useful for diagnostics.
+  _max_element_length_ratio[_qp] = ele_len / l_max;
 }

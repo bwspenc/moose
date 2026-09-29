@@ -27,3 +27,9 @@ SmearedCrackSofteningBase::SmearedCrackSofteningBase(const InputParameters & par
   : Material(parameters)
 {
 }
+
+void
+SmearedCrackSofteningBase::setQp(unsigned int qp)
+{
+  _qp = qp;
+}

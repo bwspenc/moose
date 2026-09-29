@@ -54,4 +54,7 @@ public:
   void resetQpProperties() final {}
   void resetProperties() final {}
   ///@}
+
+  /// Sets the value of the member variable _qp for use in inheriting classes
+  void setQp(unsigned int qp);
 };

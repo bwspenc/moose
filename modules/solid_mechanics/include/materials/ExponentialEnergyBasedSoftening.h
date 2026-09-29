@@ -38,4 +38,8 @@ protected:
 
   /// Fracture toughness
   const Real & _fracture_toughness;
+
+  /// Ratio of the current element's length to the maximum length
+  /// to capture softening with the specified fracture energy
+  MaterialProperty<Real> & _max_element_length_ratio;
 };

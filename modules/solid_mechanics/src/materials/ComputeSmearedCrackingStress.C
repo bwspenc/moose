@@ -450,6 +450,7 @@ ComputeSmearedCrackingStress::updateCrackingStateAndStress()
       if (new_crack || (pre_existing_crack && loading_existing_crack))
       {
         cracked = true;
+        _softening_models[i]->setQp(_qp);
         _softening_models[i]->computeCrackingRelease(sigma(i),
                                                      stiffness_ratio,
                                                      strain_in_crack_dir(i),
