@@ -36,8 +36,10 @@ public:
   virtual Real value(const Point & p) override;
 
 protected:
+  /// Whether to apply the volume-weighting correction
+  const bool _enable_volume_weighting;
   /// The reference volume of the test specimen from which a median strength is obtained
-  const Real _reference_volume;
+  Real _reference_volume;
   /// The Weibull modulus
   const Real _weibull_modulus;
   /// The median value of the strength for specimens having volume equal to the reference volume
