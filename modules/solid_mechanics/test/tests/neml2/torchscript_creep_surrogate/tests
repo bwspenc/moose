@@ -1,0 +1,38 @@
+[Tests]
+  design = 'NEML2/index.md NEML2Action.md'
+  issues = '#27493'
+  [power_law_placeholder]
+    requirement = 'The system shall run a creep model written in Python and wrapping a TorchScript file through NEML2, using a power-law placeholder for the file, such that the system shall'
+    [generate]
+      type = RunCommand
+      command = 'python3 make_power_law_surrogate.py --out power_law_creep.pt'
+      detail = 'write the placeholder TorchScript model, '
+      capabilities = 'libtorch & neml2'
+      required_python_packages = 'torch'
+    []
+    [surrogate]
+      type = RunApp
+      input = 'power_law_surrogate.i'
+      detail = 'run single-element creep with the placeholder model, '
+      capabilities = 'libtorch & neml2'
+      prereq = 'power_law_placeholder/generate'
+      recover = false
+    []
+    [native]
+      type = RunApp
+      input = 'power_law_native.i'
+      detail = 'run the same problem with the built-in NEML2 power-law model, and '
+      capabilities = 'libtorch & neml2'
+      recover = false
+    []
+    [compare]
+      type = PythonUnitTest
+      input = 'compare_power_law.py'
+      test_case = 'TestPowerLawCreep'
+      detail = 'reproduce the closed-form power-law strain with both models, and make the two models agree.'
+      capabilities = 'libtorch & neml2'
+      prereq = 'power_law_placeholder/surrogate power_law_placeholder/native'
+      recover = false
+    []
+  []
+[]
