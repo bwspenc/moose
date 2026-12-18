@@ -4,7 +4,7 @@
 # A trained model with the same interface can replace it: set model_file in
 # power_law_surrogate_model.i. The von Mises stress is prescribed, so the creep rate is
 # constant and the strain grows linearly in time. power_law_native.i runs the same problem with
-# the built-in NEML2 PerzynaPlasticFlowRate; compare_power_law.py compares the two.
+# the built-in NEML2 PerzynaPlasticFlowRate; both are compared with the same gold file.
 #
 # Needs: power_law_creep.pt (written by make_power_law_surrogate.py into the run directory)
 # and power_law_surrogate_model.i.
@@ -169,5 +169,5 @@ STRESS = 250.0   # applied (von Mises == uniaxial) stress [MPa]
 [Outputs]
   exodus = true
   csv = true
-  file_base = power_law_surrogate_out
+  file_base = power_law_out
 []

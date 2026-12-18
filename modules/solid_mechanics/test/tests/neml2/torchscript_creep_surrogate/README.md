@@ -20,7 +20,7 @@ To use a trained model, set `model_file` in `power_law_surrogate_model.i`.
 The path is relative to the run directory.
 
 `power_law_native.i` runs the same problem with the built-in NEML2 `PerzynaPlasticFlowRate`.
-`compare_power_law.py` compares both results with the closed-form strain.
+Both runs write `power_law_out.csv` and are compared with `gold/power_law_out.csv`, which holds the closed-form strain history.
 The native model matches the placeholder at the reference temperature only.
 
 Run the tests with `./run_tests --re torchscript_creep` from `modules/solid_mechanics`.

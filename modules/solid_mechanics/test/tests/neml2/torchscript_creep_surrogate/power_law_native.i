@@ -157,5 +157,5 @@ STRESS = 250.0   # applied (von Mises == uniaxial) stress [MPa]
 [Outputs]
   exodus = true
   csv = true
-  file_base = power_law_native_out
+  file_base = power_law_out
 []

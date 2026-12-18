@@ -10,28 +10,30 @@
       capabilities = 'libtorch & neml2'
       required_python_packages = 'torch'
     []
-    [surrogate]
-      type = RunApp
-      input = 'power_law_surrogate.i'
-      detail = 'run single-element creep with the placeholder model, '
+    # Both decks write power_law_out.csv so that they are compared with the same gold file. The
+    # tests share the file name, so they must run one after the other.
+    [native]
+      type = CSVDiff
+      input = 'power_law_native.i'
+      csvdiff = 'power_law_out.csv'
+      detail = 'run single-element creep with the built-in NEML2 power-law model and reproduce the reference creep history, and '
       capabilities = 'libtorch & neml2'
       prereq = 'power_law_placeholder/generate'
       recover = false
     []
-    [native]
-      type = RunApp
-      input = 'power_law_native.i'
-      detail = 'run the same problem with the built-in NEML2 power-law model, and '
+    [surrogate]
+      type = CSVDiff
+      input = 'power_law_surrogate.i'
+      csvdiff = 'power_law_out.csv'
+      # The placeholder also reports the dislocation densities, which the built-in model lacks.
+      ignore_columns = 'rhoc rhow'
+      # The reference history is the float64 built-in model; the placeholder returns float32.
+      rel_err = 1e-6
+      # avg_stress is zero to float32 round-off, so it is not compared as a relative value.
+      abs_zero = 1e-6
+      detail = 'run the same problem with the placeholder model and reproduce the same reference creep history.'
       capabilities = 'libtorch & neml2'
-      recover = false
-    []
-    [compare]
-      type = PythonUnitTest
-      input = 'compare_power_law.py'
-      test_case = 'TestPowerLawCreep'
-      detail = 'reproduce the closed-form power-law strain with both models, and make the two models agree.'
-      capabilities = 'libtorch & neml2'
-      prereq = 'power_law_placeholder/surrogate power_law_placeholder/native'
+      prereq = 'power_law_placeholder/native'
       recover = false
     []
   []
